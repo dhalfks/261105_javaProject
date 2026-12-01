@@ -43,8 +43,6 @@ public class List02 {
 		}else {
 			System.out.println("재고없음");
 		}
-		
-		
 
 
 	}

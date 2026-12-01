@@ -1,5 +1,7 @@
 package studentList;
 
+import java.util.Objects;
+
 public class Subject {
 	// 과목번호(기본키), 과목명, 강의장, 시간, 요일...
 	private String subjectCode;
@@ -9,6 +11,10 @@ public class Subject {
 	private String subjectWeek;
 	
 	public Subject() {}
+	
+	public Subject(String subjectCode) {
+		this.subjectCode = subjectCode;
+	}
 
 	public Subject(String subjectCode, String subjectName, 
 			String subjectRoom, String subjectTime, String subjectWeek) {
@@ -71,5 +77,26 @@ public class Subject {
 		return "Subject [subjectCode=" + subjectCode + ", subjectName=" + subjectName + ", subjectRoom=" + subjectRoom
 				+ ", subjectTime=" + subjectTime + ", subjectWeek=" + subjectWeek + "]";
 	}
+
+	@Override
+	public int hashCode() {
+		return Objects.hash(subjectCode);
+	}
+
+	@Override
+	public boolean equals(Object obj) {
+		if (this == obj)
+			return true;
+		if (obj == null)
+			return false;
+		if (getClass() != obj.getClass())
+			return false;
+		Subject other = (Subject) obj;
+		return Objects.equals(subjectCode, other.subjectCode);
+	}
+
+	
+	
+	
 	
 }
